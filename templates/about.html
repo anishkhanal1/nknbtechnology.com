@@ -1,0 +1,498 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        About {{ site_setting.company_name|default:"NKNB Technology" }} | Software & IT Solutions Company
+    </title>
+
+    <meta
+        name="description"
+        content="Learn about {{ site_setting.company_name|default:'NKNB Technology' }}, a software and IT solutions company providing websites, dashboards, business systems and retail management solutions."
+    >
+    <meta name="author" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b4fd8">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="About {{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta
+        property="og:description"
+        content="{{ site_setting.company_name|default:'NKNB Technology' }} builds practical software, website and business management systems for modern businesses."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:site_name" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- About Page Logo Fix -->
+    <style>
+        .site-header .logo-only-brand,
+        .site-footer .logo-only-brand {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 180px !important;
+            height: 78px !important;
+            max-width: 180px !important;
+            overflow: hidden !important;
+        }
+
+        .brand-uploaded-logo {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            display: block !important;
+            border-radius: 0 !important;
+            transform: scale(1.25) !important;
+            transform-origin: center !important;
+        }
+
+        .logo-only-brand .brand-text,
+        .site-header .brand-text,
+        .site-footer .brand-text {
+            display: none !important;
+        }
+
+        .site-header .brand img,
+        .site-footer .brand img {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+        }
+
+        .office-logo-img {
+            width: 230px !important;
+            max-width: 230px !important;
+            height: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+
+        @media (max-width: 760px) {
+            .site-header .logo-only-brand,
+            .site-footer .logo-only-brand {
+                width: 135px !important;
+                height: 62px !important;
+            }
+
+            .brand-uploaded-logo,
+            .site-header .brand img,
+            .site-footer .brand img {
+                width: 165px !important;
+                height: 70px !important;
+                transform: scale(1.15) !important;
+            }
+
+            .office-logo-img {
+                width: 160px !important;
+                max-width: 160px !important;
+            }
+        }
+    </style>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Favicon -->
+    {% if site_setting and site_setting.favicon %}
+        <link rel="icon" href="{{ site_setting.favicon.url }}" type="image/png">
+    {% else %}
+        <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    {% endif %}
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="container header-wrapper">
+
+            <a
+                href="{% url 'home' %}"
+                class="brand logo-only-brand"
+                aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+            >
+                {% if site_setting and site_setting.logo %}
+                    <img
+                        src="{{ site_setting.logo.url }}"
+                        alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                        class="brand-uploaded-logo"
+                    >
+                {% else %}
+                    <div class="brand-mark">N</div>
+                {% endif %}
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'about' %}" class="nav-link active">About</a>
+                <a href="{% url 'founder' %}" class="nav-link">Founder</a>
+                <a href="{% url 'products' %}" class="nav-link">Products</a>
+                <a href="{% url 'services' %}" class="nav-link">Services</a>
+                <a href="{% url 'pricing' %}" class="nav-link">Pricing</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary header-btn">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                Request Demo
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="mainNav"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container page-hero-content">
+                <span class="eyebrow">
+                    About {{ site_setting.company_name|default:"NKNB Technology" }}
+                </span>
+
+                <h1>
+                    Building Practical Digital Solutions for Modern Businesses
+                </h1>
+
+                <p>
+                    {{ site_setting.company_name|default:"NKNB Technology" }} is focused on software development,
+                    website development, dashboard systems and business management solutions that help companies
+                    work smarter, faster and more professionally.
+                </p>
+            </div>
+        </section>
+
+        <!-- About Main Section -->
+        <section class="about-section">
+            <div class="container about-grid">
+
+                <div class="about-visual" aria-hidden="true">
+                    <div class="office-card">
+                        <div class="office-logo">
+                            {% if site_setting and site_setting.logo %}
+                                <img
+                                    src="{{ site_setting.logo.url }}"
+                                    alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                                    class="office-logo-img"
+                                >
+                            {% else %}
+                                <div class="brand-mark">N</div>
+                                <div>
+                                    <strong>NKNB</strong>
+                                    <span>TECHNOLOGY</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <span class="eyebrow">Who We Are</span>
+                    <h2>About {{ site_setting.company_name|default:"NKNB Technology" }}</h2>
+
+                    <p>
+                        {{ site_setting.company_name|default:"NKNB Technology" }} is a software and IT solutions
+                        company created to help businesses improve their operations through reliable digital systems.
+                        We design and develop websites, dashboards, management systems and business automation tools.
+                    </p>
+
+                    <p>
+                        Our focus is on practical technology. We build systems that are easy to use, clear to manage
+                        and suitable for real business workflows such as inventory tracking, supplier management,
+                        sales reporting and forecasting.
+                    </p>
+
+                    <a href="{% url 'founder' %}" class="btn btn-primary about-founder-btn">
+                        Meet the Founder
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="about-values">
+                    <div class="value-item">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        <div>
+                            <h4>Customer-Centric Approach</h4>
+                            <p>
+                                We design solutions around real business needs, not only technical features.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="value-item">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <div>
+                            <h4>Quality & Reliability</h4>
+                            <p>
+                                We focus on stable, secure and scalable systems for long-term use.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="value-item">
+                        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                        <div>
+                            <h4>Innovation & Growth</h4>
+                            <p>
+                                We use technology to support business growth and better decision-making.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Mission Vision Section -->
+        <section class="mission-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Our Direction</span>
+                    <h2>Mission, Vision and Values</h2>
+
+                    <p>
+                        We aim to deliver practical and professional digital solutions that create measurable
+                        value for businesses.
+                    </p>
+                </div>
+
+                <div class="mission-grid">
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+                        <h3>Our Mission</h3>
+                        <p>
+                            To build reliable software, websites and business systems that help organisations
+                            manage operations, data and reporting more effectively.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        <h3>Our Vision</h3>
+                        <p>
+                            To become a trusted technology company for businesses in Nepal, the UK and international
+                            markets by delivering scalable and user-friendly systems.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+                        <h3>Our Values</h3>
+                        <p>
+                            We value quality, trust, clear communication, practical design and long-term client
+                            relationships.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section class="industries-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Industries We Support</span>
+                    <h2>Built for Practical Business Operations</h2>
+
+                    <p>
+                        Our solutions are designed for businesses that need better control over inventory, sales,
+                        suppliers and daily operations.
+                    </p>
+                </div>
+
+                <div class="industries-grid">
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-store" aria-hidden="true"></i>
+                        <h3>Retail Shops</h3>
+                        <p>
+                            Manage products, barcode sales, stock levels and daily reports from one system.
+                        </p>
+                    </article>
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-warehouse" aria-hidden="true"></i>
+                        <h3>Wholesalers</h3>
+                        <p>
+                            Track bulk stock, supplier purchases, customer orders and profit reports.
+                        </p>
+                    </article>
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                        <h3>Distributors</h3>
+                        <p>
+                            Monitor inventory movement, purchase records, low stock alerts and business performance.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="final-cta-section">
+            <div class="container final-cta">
+
+                <div>
+                    <span class="eyebrow cta-eyebrow">
+                        Work With {{ site_setting.company_name|default:"NKNB Technology" }}
+                    </span>
+
+                    <h2>Need a Website or Software System for Your Business?</h2>
+
+                    <p>
+                        Send your requirements and we will help you choose the right digital solution for your business.
+                    </p>
+                </div>
+
+                <div class="final-cta-actions">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                        Request Demo
+                    </a>
+
+                    <a href="{% url 'services' %}" class="btn btn-light">
+                        View Services
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a
+                    href="{% url 'home' %}"
+                    class="brand logo-only-brand"
+                    aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+                >
+                    {% if site_setting and site_setting.logo %}
+                        <img
+                            src="{{ site_setting.logo.url }}"
+                            alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                            class="brand-uploaded-logo"
+                        >
+                    {% else %}
+                        <div class="brand-mark">N</div>
+                    {% endif %}
+                </a>
+
+                <p>
+                    {{ site_setting.tagline|default:"Smart software solutions to simplify operations, boost efficiency and support business growth." }}
+                </p>
+
+                <div class="social-links">
+                    {% if site_setting and site_setting.facebook_url %}
+                        <a href="{{ site_setting.facebook_url }}" aria-label="Facebook" target="_blank">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.linkedin_url %}
+                        <a href="{{ site_setting.linkedin_url }}" aria-label="LinkedIn" target="_blank">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.instagram_url %}
+                        <a href="{{ site_setting.instagram_url }}" aria-label="Instagram" target="_blank">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'founder' %}">Founder & CEO</a>
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div>
+                <h3>Products</h3>
+
+                {% for product in footer_products %}
+                    <a href="{% url 'products' %}">{{ product.title }}</a>
+                {% empty %}
+                    <a href="{% url 'products' %}">Byapar Sathi</a>
+                    <a href="{% url 'products' %}">POS System</a>
+                    <a href="{% url 'products' %}">Inventory Management</a>
+                    <a href="{% url 'products' %}">Reports & Analytics</a>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    {{ site_setting.email|default:"info@nknbtechnology.com" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    {{ site_setting.phone|default:"+44 7349649735" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    {{ site_setting.location|default:"Kathmandu, Nepal / UK" }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 {{ site_setting.company_name|default:"NKNB Technology" }}. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

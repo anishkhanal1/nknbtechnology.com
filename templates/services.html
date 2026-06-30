@@ -1,0 +1,522 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Services | {{ site_setting.company_name|default:"NKNB Technology" }} | Software, Website & Dashboard Development
+    </title>
+
+    <meta
+        name="description"
+        content="{{ site_setting.company_name|default:'NKNB Technology' }} provides software development, website development, retail management systems, dashboard development and business automation services."
+    >
+    <meta name="author" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b4fd8">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Services | {{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta property="og:description" content="Professional software, website and business management services for modern businesses.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:site_name" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Logo Only Fix -->
+    <style>
+        .site-header .logo-only-brand,
+        .site-footer .logo-only-brand {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 180px !important;
+            height: 78px !important;
+            max-width: 180px !important;
+            overflow: hidden !important;
+        }
+
+        .brand-uploaded-logo {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            display: block !important;
+            border-radius: 0 !important;
+            transform: scale(1.25) !important;
+            transform-origin: center !important;
+        }
+
+        .logo-only-brand .brand-text,
+        .site-header .brand-text,
+        .site-footer .brand-text {
+            display: none !important;
+        }
+
+        .site-header .brand img,
+        .site-footer .brand img {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+        }
+
+        @media (max-width: 760px) {
+            .site-header .logo-only-brand,
+            .site-footer .logo-only-brand {
+                width: 135px !important;
+                height: 62px !important;
+            }
+
+            .brand-uploaded-logo,
+            .site-header .brand img,
+            .site-footer .brand img {
+                width: 165px !important;
+                height: 70px !important;
+                transform: scale(1.15) !important;
+            }
+        }
+    </style>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Favicon -->
+    {% if site_setting and site_setting.favicon %}
+        <link rel="icon" href="{{ site_setting.favicon.url }}" type="image/png">
+    {% else %}
+        <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    {% endif %}
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="container header-wrapper">
+
+            <a
+                href="{% url 'home' %}"
+                class="brand logo-only-brand"
+                aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+            >
+                {% if site_setting and site_setting.logo %}
+                    <img
+                        src="{{ site_setting.logo.url }}"
+                        alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                        class="brand-uploaded-logo"
+                    >
+                {% else %}
+                    <div class="brand-mark">N</div>
+                {% endif %}
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'about' %}" class="nav-link">About</a>
+                <a href="{% url 'founder' %}" class="nav-link">Founder</a>
+                <a href="{% url 'products' %}" class="nav-link">Products</a>
+                <a href="{% url 'services' %}" class="nav-link active">Services</a>
+                <a href="{% url 'pricing' %}" class="nav-link">Pricing</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary header-btn">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                Request Demo
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="mainNav"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container page-hero-content">
+                <span class="eyebrow">Our Services</span>
+
+                <h1>
+                    Digital Services for Business Growth
+                </h1>
+
+                <p>
+                    {{ site_setting.company_name|default:"NKNB Technology" }} provides practical technology services
+                    for businesses that need professional websites, software systems, dashboards and
+                    business automation.
+                </p>
+            </div>
+        </section>
+
+        <!-- Main Services -->
+        <section class="services-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">What We Provide</span>
+                    <h2>Professional Technology Services</h2>
+                    <p>
+                        We help businesses move from manual processes to organised,
+                        reliable and scalable digital systems.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    {% for service in services %}
+                        <article class="service-card">
+                            {% if service.icon_class %}
+                                <i class="{{ service.icon_class }}" aria-hidden="true"></i>
+                            {% else %}
+                                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                            {% endif %}
+
+                            <h3>{{ service.title }}</h3>
+                            <p>{{ service.description }}</p>
+                        </article>
+                    {% empty %}
+                        <article class="service-card">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                            <h3>Software Development</h3>
+                            <p>
+                                Custom software systems built around your business workflow,
+                                user roles, data requirements and reporting needs.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                            <h3>Website Development</h3>
+                            <p>
+                                Responsive, professional and SEO-friendly websites for businesses,
+                                product brands, portfolios and service companies.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                            <h3>Retail Management Systems</h3>
+                            <p>
+                                Inventory, POS, supplier, product, sales and reporting systems
+                                for shops, retailers and growing businesses.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                            <h3>Dashboard Development</h3>
+                            <p>
+                                Business dashboards for tracking sales, stock, profit, reports,
+                                performance and operational decisions.
+                            </p>
+                        </article>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Details -->
+        <section class="industries-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Service Areas</span>
+                    <h2>Solutions Built Around Real Business Needs</h2>
+                    <p>
+                        Each service can be customised based on your business size,
+                        operations and future growth plans.
+                    </p>
+                </div>
+
+                <div class="industries-grid">
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-database" aria-hidden="true"></i>
+                        <h3>Database Solutions</h3>
+                        <p>
+                            Structured databases for products, customers, suppliers, stock,
+                            users, reports and transaction records.
+                        </p>
+                    </article>
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <h3>Secure User Access</h3>
+                        <p>
+                            Login systems, user roles, admin access, staff accounts and
+                            secure access control for business systems.
+                        </p>
+                    </article>
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                        <h3>Reports & Automation</h3>
+                        <p>
+                            Automated reports, business summaries, low stock alerts,
+                            sales insights and operational tracking.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="process-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">How We Work</span>
+                    <h2>Clear Process, Professional Delivery</h2>
+                    <p>
+                        We follow a structured development process so your website or
+                        software system is planned, built and tested properly.
+                    </p>
+                </div>
+
+                <div class="process-grid">
+
+                    <article class="process-card">
+                        <span>01</span>
+                        <h3>Requirement Discussion</h3>
+                        <p>
+                            We understand your business, current problems, required features
+                            and expected outcome.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>02</span>
+                        <h3>Planning & Design</h3>
+                        <p>
+                            We prepare page structure, system modules, database needs,
+                            user roles and design direction.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>03</span>
+                        <h3>Development</h3>
+                        <p>
+                            We build the website, software, dashboard or management system
+                            using clean and maintainable code.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>04</span>
+                        <h3>Testing & Support</h3>
+                        <p>
+                            We test the system, fix issues, prepare launch setup and provide
+                            support for improvements.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="mission-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Why Choose Us</span>
+                    <h2>Practical, Reliable and Business-Focused</h2>
+                    <p>
+                        We focus on useful digital solutions that support real daily operations,
+                        not only attractive interfaces.
+                    </p>
+                </div>
+
+                <div class="mission-grid">
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <h3>Scalable Structure</h3>
+                        <p>
+                            We plan systems so new features, users and modules can be added
+                            as the business grows.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                        <h3>Responsive Design</h3>
+                        <p>
+                            Websites and dashboards are designed to work across desktop,
+                            tablet and mobile screens.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                        <h3>Ongoing Support</h3>
+                        <p>
+                            We can support future updates, fixes, improvements, maintenance
+                            and deployment preparation.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="final-cta-section">
+            <div class="container final-cta">
+
+                <div>
+                    <span class="eyebrow cta-eyebrow">Start a Project</span>
+
+                    <h2>Need a Website, Software System or Dashboard?</h2>
+
+                    <p>
+                        Send your requirements and we will help you choose the right service
+                        for your business goals.
+                    </p>
+                </div>
+
+                <div class="final-cta-actions">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                        Request Demo
+                    </a>
+
+                    <a href="{% url 'products' %}" class="btn btn-light">
+                        View Products
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a
+                    href="{% url 'home' %}"
+                    class="brand logo-only-brand"
+                    aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+                >
+                    {% if site_setting and site_setting.logo %}
+                        <img
+                            src="{{ site_setting.logo.url }}"
+                            alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                            class="brand-uploaded-logo"
+                        >
+                    {% else %}
+                        <div class="brand-mark">N</div>
+                    {% endif %}
+                </a>
+
+                <p>
+                    {{ site_setting.tagline|default:"Smart software solutions to simplify operations, boost efficiency and support business growth." }}
+                </p>
+
+                <div class="social-links">
+                    {% if site_setting and site_setting.facebook_url %}
+                        <a href="{{ site_setting.facebook_url }}" aria-label="Facebook" target="_blank">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.linkedin_url %}
+                        <a href="{{ site_setting.linkedin_url }}" aria-label="LinkedIn" target="_blank">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.instagram_url %}
+                        <a href="{{ site_setting.instagram_url }}" aria-label="Instagram" target="_blank">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'founder' %}">Founder & CEO</a>
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div>
+                <h3>Products</h3>
+
+                {% for product in footer_products %}
+                    <a href="{% url 'products' %}">{{ product.title }}</a>
+                {% empty %}
+                    <a href="{% url 'products' %}">Byapar Sathi</a>
+                    <a href="{% url 'products' %}">POS System</a>
+                    <a href="{% url 'products' %}">Inventory Management</a>
+                    <a href="{% url 'products' %}">Reports & Analytics</a>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    {{ site_setting.email|default:"info@nknbtechnology.com" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    {{ site_setting.phone|default:"+44 7349649735" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    {{ site_setting.location|default:"Kathmandu, Nepal / UK" }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 {{ site_setting.company_name|default:"NKNB Technology" }}. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

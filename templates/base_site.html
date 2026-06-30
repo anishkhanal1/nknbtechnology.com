@@ -1,0 +1,365 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ title }} | NKNB Technology Admin
+{% endblock %}
+
+{% block branding %}
+<div class="nknb-admin-brand">
+    <div class="nknb-admin-logo">N</div>
+
+    <div>
+        <h1 id="site-name">
+            <a href="{% url 'admin:index' %}">NKNB Technology Admin</a>
+        </h1>
+        <p>Website, products, services, pricing and contact management</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    :root {
+        --primary: #0b4fd8;
+        --primary-dark: #063a9c;
+        --primary-soft: #eaf2ff;
+        --dark: #07142f;
+        --text: #334155;
+        --muted: #64748b;
+        --border: #dbe7f8;
+
+        --header-bg: #0b4fd8;
+        --header-color: #ffffff;
+        --link-fg: #0b4fd8;
+        --link-hover-color: #063a9c;
+        --breadcrumbs-bg: #07142f;
+        --breadcrumbs-fg: #ffffff;
+        --breadcrumbs-link-fg: #dbeafe;
+        --body-bg: #f6f9ff;
+        --body-fg: #334155;
+        --selected-row: #eaf2ff;
+        --button-bg: #0b4fd8;
+        --button-hover-bg: #063a9c;
+        --default-button-bg: #0b4fd8;
+        --default-button-hover-bg: #063a9c;
+    }
+
+    body {
+        background: #f6f9ff !important;
+        color: var(--text) !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+    }
+
+    /* Header */
+    #header {
+        min-height: 76px !important;
+        padding: 16px 34px !important;
+        background: linear-gradient(135deg, #063a9c, #0b4fd8) !important;
+        color: #ffffff !important;
+        box-shadow: 0 12px 30px rgba(11, 79, 216, 0.25) !important;
+    }
+
+    #branding {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .nknb-admin-brand {
+        display: flex !important;
+        align-items: center !important;
+        gap: 14px !important;
+    }
+
+    .nknb-admin-logo {
+        width: 48px !important;
+        height: 48px !important;
+        display: grid !important;
+        place-items: center !important;
+        border-radius: 16px !important;
+        background: #ffffff !important;
+        color: #0b4fd8 !important;
+        font-size: 23px !important;
+        font-weight: 900 !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18) !important;
+    }
+
+    #branding h1 {
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #ffffff !important;
+        font-size: 24px !important;
+        font-weight: 900 !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    #branding h1 a,
+    #branding h1 a:link,
+    #branding h1 a:visited {
+        color: #ffffff !important;
+        text-decoration: none !important;
+    }
+
+    .nknb-admin-brand p {
+        margin: 2px 0 0 !important;
+        color: #dbeafe !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    #user-tools,
+    #user-tools a {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        border-bottom: none !important;
+    }
+
+    #user-tools a:hover {
+        color: #dbeafe !important;
+    }
+
+    /* Breadcrumb */
+    div.breadcrumbs {
+        padding: 15px 34px !important;
+        background: #07142f !important;
+        color: #ffffff !important;
+        border-bottom: none !important;
+        font-weight: 700 !important;
+    }
+
+    div.breadcrumbs a {
+        color: #dbeafe !important;
+        font-weight: 800 !important;
+    }
+
+    /* Main content */
+    #content {
+        padding: 34px !important;
+    }
+
+    #content h1 {
+        margin-bottom: 24px !important;
+        color: #07142f !important;
+        font-size: 30px !important;
+        font-weight: 900 !important;
+    }
+
+    /* Dashboard cards */
+    .module {
+        background: #ffffff !important;
+        border: 1px solid #dbe7f8 !important;
+        border-radius: 22px !important;
+        overflow: hidden !important;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08) !important;
+        margin-bottom: 24px !important;
+    }
+
+    .module h2,
+    .module caption,
+    .inline-group h2 {
+        padding: 15px 20px !important;
+        background: linear-gradient(135deg, #063a9c, #0b4fd8) !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+    }
+
+    .module table {
+        border-collapse: collapse !important;
+    }
+
+    .module table th,
+    .module table td {
+        padding: 14px 18px !important;
+        border-bottom: 1px solid #edf2fb !important;
+    }
+
+    .module table th a,
+    .module table td a {
+        color: #0b4fd8 !important;
+        font-weight: 800 !important;
+    }
+
+    .module table tr:hover {
+        background: #f6f9ff !important;
+    }
+
+    /* Recent actions */
+    #content-related {
+        background: #ffffff !important;
+        border: 1px solid #dbe7f8 !important;
+        border-radius: 22px !important;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08) !important;
+        padding: 22px !important;
+    }
+
+    #content-related h3 {
+        color: #07142f !important;
+        font-size: 18px !important;
+        font-weight: 900 !important;
+    }
+
+    /* Buttons */
+    .button,
+    input[type="submit"],
+    input[type="button"],
+    .submit-row input,
+    a.button,
+    .object-tools a {
+        border: none !important;
+        border-radius: 999px !important;
+        background: linear-gradient(135deg, #0b4fd8, #063a9c) !important;
+        color: #ffffff !important;
+        font-weight: 900 !important;
+        padding: 10px 18px !important;
+        box-shadow: 0 10px 24px rgba(11, 79, 216, 0.22) !important;
+    }
+
+    .button:hover,
+    input[type="submit"]:hover,
+    input[type="button"]:hover,
+    .submit-row input:hover,
+    a.button:hover,
+    .object-tools a:hover {
+        background: linear-gradient(135deg, #063a9c, #0b4fd8) !important;
+    }
+
+    .submit-row {
+        border: 1px solid #dbe7f8 !important;
+        border-radius: 22px !important;
+        background: #ffffff !important;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08) !important;
+        padding: 18px !important;
+    }
+
+    .submit-row a.deletelink {
+        border-radius: 999px !important;
+        background: #dc2626 !important;
+        color: #ffffff !important;
+        font-weight: 900 !important;
+        padding: 10px 18px !important;
+    }
+
+    /* Forms */
+    .form-row {
+        padding: 18px 0 !important;
+        border-bottom: 1px solid #edf2fb !important;
+    }
+
+    .form-row label {
+        color: #07142f !important;
+        font-weight: 900 !important;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select,
+    .vTextField {
+        border: 1px solid #dbe7f8 !important;
+        border-radius: 12px !important;
+        padding: 10px 12px !important;
+        color: #07142f !important;
+        background: #ffffff !important;
+    }
+
+    textarea {
+        min-height: 150px !important;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #0b4fd8 !important;
+        outline: none !important;
+        box-shadow: 0 0 0 4px rgba(11, 79, 216, 0.10) !important;
+    }
+
+    /* List pages */
+    #changelist {
+        background: #ffffff !important;
+        border: 1px solid #dbe7f8 !important;
+        border-radius: 22px !important;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08) !important;
+        overflow: hidden !important;
+    }
+
+    #changelist table thead th {
+        background: #f8fbff !important;
+        color: #07142f !important;
+        font-weight: 900 !important;
+    }
+
+    #changelist table tbody tr:hover {
+        background: #f6f9ff !important;
+    }
+
+    #changelist-filter {
+        background: #ffffff !important;
+        border-left: 1px solid #dbe7f8 !important;
+    }
+
+    #changelist-filter h2 {
+        background: #0b4fd8 !important;
+        color: #ffffff !important;
+        font-weight: 900 !important;
+    }
+
+    #changelist-filter h3 {
+        color: #07142f !important;
+        font-weight: 900 !important;
+    }
+
+    /* Messages */
+    .messagelist li {
+        border-radius: 14px !important;
+        border: 1px solid #bbf7d0 !important;
+        background: #dcfce7 !important;
+        color: #166534 !important;
+        font-weight: 800 !important;
+    }
+
+    /* Login page */
+    .login #container {
+        border: none !important;
+        border-radius: 26px !important;
+        overflow: hidden !important;
+        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18) !important;
+    }
+
+    .login #header {
+        padding: 28px !important;
+    }
+
+    .login #content {
+        padding: 30px !important;
+    }
+
+    @media (max-width: 900px) {
+        #header {
+            padding: 14px 18px !important;
+        }
+
+        #content {
+            padding: 22px 16px !important;
+        }
+
+        .nknb-admin-brand p {
+            display: none !important;
+        }
+
+        #branding h1 {
+            font-size: 18px !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

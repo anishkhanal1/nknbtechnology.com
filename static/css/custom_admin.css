@@ -1,0 +1,392 @@
+/* =========================================================
+   NKNB Technology Custom Django Admin UI
+   File path: static/admin/css/custom_admin.css
+   ========================================================= */
+
+:root {
+    --primary: #0b4fd8;
+    --primary-dark: #063a9c;
+    --primary-soft: #eaf2ff;
+    --dark: #07142f;
+    --text: #334155;
+    --muted: #64748b;
+    --white: #ffffff;
+    --light: #f6f9ff;
+    --border: #dbe7f8;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+/* Main background */
+body {
+    background: #f6f9ff;
+    color: var(--text);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+#header {
+    min-height: 74px;
+    padding: 14px 34px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: var(--white);
+    box-shadow: 0 12px 30px rgba(11, 79, 216, 0.22);
+}
+
+#branding {
+    display: flex;
+    align-items: center;
+}
+
+.nknb-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nknb-admin-logo {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 900;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+}
+
+#branding h1 {
+    margin: 0;
+    padding: 0;
+    color: var(--white);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: var(--white);
+}
+
+.nknb-admin-brand p {
+    margin: 2px 0 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* User tools */
+#user-tools {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+#user-tools a {
+    border-bottom: none;
+    color: #dbeafe;
+}
+
+#user-tools a:hover {
+    color: #ffffff;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    padding: 14px 34px;
+    background: #ffffff;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+div.breadcrumbs a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Content */
+#content {
+    padding: 34px;
+}
+
+#content h1 {
+    margin-bottom: 24px;
+    color: var(--dark);
+    font-size: 28px;
+    font-weight: 900;
+}
+
+/* Dashboard */
+.dashboard #content {
+    width: auto;
+}
+
+#content-main {
+    max-width: 980px;
+}
+
+#content-related {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+    padding: 22px;
+}
+
+#content-related h3 {
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+/* App modules */
+.module {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+    margin-bottom: 24px;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.module table {
+    border-collapse: collapse;
+}
+
+.module table th,
+.module table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #edf2fb;
+}
+
+.module table tr:last-child th,
+.module table tr:last-child td {
+    border-bottom: none;
+}
+
+.module table th a {
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.module table td a {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* Links */
+.addlink,
+.changelink,
+.deletelink,
+.viewlink {
+    font-weight: 800;
+}
+
+.addlink {
+    color: var(--success) !important;
+}
+
+.changelink {
+    color: var(--primary) !important;
+}
+
+.deletelink {
+    color: var(--danger) !important;
+}
+
+/* Buttons */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #ffffff;
+    font-weight: 900;
+    padding: 10px 18px;
+    box-shadow: 0 10px 24px rgba(11, 79, 216, 0.22);
+    transition: all 0.22s ease;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    transform: translateY(-1px);
+}
+
+/* Delete button */
+.submit-row a.deletelink {
+    border-radius: 999px;
+    background: var(--danger);
+    color: #ffffff !important;
+    font-weight: 900;
+    padding: 10px 18px;
+}
+
+/* Forms */
+.form-row {
+    padding: 18px 0;
+    border-bottom: 1px solid #edf2fb;
+}
+
+.form-row label {
+    color: var(--dark);
+    font-weight: 900;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+textarea,
+select,
+.vTextField {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--dark);
+    background: #ffffff;
+}
+
+textarea {
+    min-height: 130px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(11, 79, 216, 0.10);
+}
+
+/* Object tools */
+.object-tools a {
+    border-radius: 999px;
+    background: var(--primary);
+    color: #ffffff !important;
+    font-weight: 900;
+    padding: 9px 16px;
+}
+
+.object-tools a:hover {
+    background: var(--primary-dark);
+}
+
+/* Change list */
+#changelist {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+#changelist table thead th {
+    background: #f8fbff;
+    color: var(--dark);
+    font-weight: 900;
+}
+
+#changelist table tbody tr:hover {
+    background: #f6f9ff;
+}
+
+#changelist-filter {
+    border-left: 1px solid var(--border);
+    background: #ffffff;
+}
+
+#changelist-filter h2 {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 900;
+}
+
+#changelist-filter h3 {
+    color: var(--dark);
+    font-weight: 900;
+}
+
+/* Submit row */
+.submit-row {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+}
+
+/* Messages */
+.messagelist li {
+    border-radius: 14px;
+    border: 1px solid #bbf7d0;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+}
+
+/* Login page */
+.login #container {
+    border: none;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
+}
+
+.login #header {
+    padding: 28px;
+}
+
+.login #content {
+    padding: 30px;
+}
+
+/* Footer */
+#footer {
+    padding: 24px 34px;
+    color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    #header {
+        padding: 14px 18px;
+    }
+
+    #content {
+        padding: 22px 16px;
+    }
+
+    .nknb-admin-brand p {
+        display: none;
+    }
+
+    #branding h1 {
+        font-size: 18px;
+    }
+
+    #content-related {
+        margin-right: 0;
+    }
+}

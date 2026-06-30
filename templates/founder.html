@@ -1,0 +1,701 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% if founder %}
+            Founder & CEO | {{ founder.name }} | {{ site_setting.company_name|default:"NKNB Technology" }}
+        {% else %}
+            Founder & CEO | {{ site_setting.company_name|default:"NKNB Technology" }}
+        {% endif %}
+    </title>
+
+    <meta
+        name="description"
+        content="{% if founder %}Meet {{ founder.name }}, {{ founder.job_title }} at {{ site_setting.company_name|default:'NKNB Technology' }}.{% else %}Meet the founder of NKNB Technology.{% endif %}"
+    >
+    <meta name="author" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b4fd8">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Founder & CEO | {{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta
+        property="og:description"
+        content="{% if founder %}Meet {{ founder.name }}, {{ founder.job_title }} at {{ site_setting.company_name|default:'NKNB Technology' }}.{% else %}Meet the founder of NKNB Technology.{% endif %}"
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:site_name" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Favicon -->
+    {% if site_setting and site_setting.favicon %}
+        <link rel="icon" href="{{ site_setting.favicon.url }}" type="image/png">
+    {% else %}
+        <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    {% endif %}
+
+    <!-- Founder Page CSS -->
+    <style>
+        .site-header .logo-only-brand,
+        .site-footer .logo-only-brand {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 180px !important;
+            height: 78px !important;
+            max-width: 180px !important;
+            overflow: hidden !important;
+        }
+
+        .brand-uploaded-logo {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            display: block !important;
+            border-radius: 0 !important;
+            transform: scale(1.25) !important;
+            transform-origin: center !important;
+        }
+
+        .logo-only-brand .brand-text,
+        .site-header .brand-text,
+        .site-footer .brand-text {
+            display: none !important;
+        }
+
+        .site-header .brand img,
+        .site-footer .brand img {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+        }
+
+        .page-hero {
+            min-height: calc(100vh - 100px) !important;
+            height: calc(100vh - 100px) !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .page-hero-content {
+            max-width: 1100px !important;
+            margin: 0 auto !important;
+            padding: 0 24px !important;
+            text-align: center !important;
+        }
+
+        .page-hero-content .eyebrow,
+        .founder-content .eyebrow {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 10px 22px !important;
+            border-radius: 999px !important;
+            background: #eaf2ff !important;
+            color: #0b4fd8 !important;
+            font-size: 16px !important;
+            font-weight: 800 !important;
+        }
+
+        .page-hero-content .eyebrow {
+            margin-bottom: 26px !important;
+        }
+
+        .page-hero-content h1 {
+            max-width: 1150px !important;
+            margin: 0 auto 28px !important;
+            color: #07142f !important;
+            font-size: clamp(54px, 6vw, 92px) !important;
+            line-height: 1.05 !important;
+            letter-spacing: -0.05em !important;
+        }
+
+        .page-hero-content p {
+            max-width: 1050px !important;
+            margin: 0 auto !important;
+            color: #1d2b45 !important;
+            font-size: 24px !important;
+            line-height: 1.6 !important;
+        }
+
+        .founder-section {
+            padding: 70px 0 90px !important;
+            margin: 0 !important;
+        }
+
+        .founder-grid {
+            display: grid !important;
+            grid-template-columns: 0.85fr 1.15fr !important;
+            align-items: center !important;
+            gap: 50px !important;
+        }
+
+        .founder-image {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .founder-photo-box {
+            width: 100% !important;
+            max-width: 370px !important;
+            height: 440px !important;
+            overflow: hidden !important;
+            border-radius: 30px !important;
+            background: #eaf2ff !important;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16) !important;
+        }
+
+        .founder-photo {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+        }
+
+        .founder-photo-placeholder {
+            width: 100% !important;
+            max-width: 370px !important;
+            height: 440px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 30px !important;
+            background: #eaf2ff !important;
+            color: #0b4fd8 !important;
+            font-size: 90px !important;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16) !important;
+        }
+
+        .founder-content h2 {
+            margin: 20px 0 12px !important;
+            color: #07142f !important;
+            font-size: clamp(42px, 4.6vw, 58px) !important;
+            line-height: 1.05 !important;
+            letter-spacing: -0.04em !important;
+        }
+
+        .founder-content h3 {
+            margin: 0 0 24px !important;
+            color: #0b4fd8 !important;
+            font-size: 22px !important;
+            line-height: 1.4 !important;
+            font-weight: 800 !important;
+        }
+
+        .founder-content p {
+            margin-bottom: 18px !important;
+            color: #1d2b45 !important;
+            font-size: 18px !important;
+            line-height: 1.68 !important;
+        }
+
+        .founder-highlights {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 18px !important;
+            margin-top: 28px !important;
+        }
+
+        .founder-highlights div {
+            padding: 20px !important;
+            border: 1px solid #dbe7f8 !important;
+            border-radius: 20px !important;
+            background: #ffffff !important;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06) !important;
+        }
+
+        .founder-highlights strong {
+            display: block !important;
+            margin-bottom: 8px !important;
+            color: #07142f !important;
+            font-size: 18px !important;
+            font-weight: 900 !important;
+        }
+
+        .founder-highlights span {
+            display: block !important;
+            color: #53657f !important;
+            font-size: 15px !important;
+            line-height: 1.55 !important;
+        }
+
+        @media (max-width: 900px) {
+            .page-hero {
+                min-height: calc(100vh - 86px) !important;
+                height: calc(100vh - 86px) !important;
+            }
+
+            .page-hero-content h1 {
+                font-size: 44px !important;
+                letter-spacing: -0.03em !important;
+            }
+
+            .page-hero-content p {
+                font-size: 18px !important;
+            }
+
+            .founder-section {
+                padding: 55px 0 70px !important;
+            }
+
+            .founder-grid {
+                grid-template-columns: 1fr !important;
+                gap: 40px !important;
+            }
+
+            .founder-photo-box,
+            .founder-photo-placeholder {
+                max-width: 340px !important;
+                height: 410px !important;
+            }
+
+            .founder-content h2 {
+                font-size: 42px !important;
+            }
+
+            .founder-content h3 {
+                font-size: 20px !important;
+            }
+
+            .founder-content p {
+                font-size: 17px !important;
+            }
+
+            .founder-highlights {
+                grid-template-columns: 1fr !important;
+            }
+
+            .site-header .logo-only-brand,
+            .site-footer .logo-only-brand {
+                width: 135px !important;
+                height: 62px !important;
+            }
+
+            .brand-uploaded-logo,
+            .site-header .brand img,
+            .site-footer .brand img {
+                width: 165px !important;
+                height: 70px !important;
+                transform: scale(1.15) !important;
+            }
+        }
+    </style>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "{% if founder %}{{ founder.name }}{% else %}Founder{% endif %}",
+        "jobTitle": "{% if founder %}{{ founder.job_title }}{% else %}Founder and Chief Executive Officer{% endif %}",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "{{ site_setting.company_name|default:'NKNB Technology' }}"
+        },
+        "url": "/founder/"
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="container header-wrapper">
+
+            <a
+                href="{% url 'home' %}"
+                class="brand logo-only-brand"
+                aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+            >
+                {% if site_setting and site_setting.logo %}
+                    <img
+                        src="{{ site_setting.logo.url }}"
+                        alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                        class="brand-uploaded-logo"
+                    >
+                {% else %}
+                    <div class="brand-mark">N</div>
+                {% endif %}
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'about' %}" class="nav-link">About</a>
+                <a href="{% url 'founder' %}" class="nav-link active">Founder</a>
+                <a href="{% url 'products' %}" class="nav-link">Products</a>
+                <a href="{% url 'services' %}" class="nav-link">Services</a>
+                <a href="{% url 'pricing' %}" class="nav-link">Pricing</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary header-btn">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                Request Demo
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="mainNav"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container page-hero-content">
+
+                <span class="eyebrow">
+                    {% if founder and founder.job_title %}
+                        {{ founder.job_title }}
+                    {% else %}
+                        Founder & CEO
+                    {% endif %}
+                </span>
+
+                <h1>
+                    {% if founder and founder.name %}
+                        Meet {{ founder.name }}
+                    {% else %}
+                        Meet the Founder Behind {{ site_setting.company_name|default:"NKNB Technology" }}
+                    {% endif %}
+                </h1>
+
+                <p>
+                    {% if founder and founder.vision %}
+                        {{ founder.vision }}
+                    {% else %}
+                        {{ site_setting.company_name|default:"NKNB Technology" }} is led with a practical vision:
+                        to build reliable, scalable and user-friendly digital systems that help businesses manage
+                        operations more professionally.
+                    {% endif %}
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Founder Main Section -->
+        <section class="founder-section">
+            <div class="container founder-grid">
+
+                <div class="founder-image">
+                    {% if founder and founder.photo %}
+                        <div class="founder-photo-box">
+                            <img
+                                src="{{ founder.photo.url }}"
+                                alt="{{ founder.name }}"
+                                class="founder-photo"
+                            >
+                        </div>
+                    {% else %}
+                        <div class="founder-photo-placeholder">
+                            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="founder-content">
+
+                    <span class="eyebrow">
+                        {% if founder and founder.job_title %}
+                            {{ founder.job_title }}
+                        {% else %}
+                            Founder & CEO
+                        {% endif %}
+                    </span>
+
+                    <h2>
+                        {% if founder and founder.name %}
+                            {{ founder.name }}
+                        {% else %}
+                            Founder Name
+                        {% endif %}
+                    </h2>
+
+                    <h3>
+                        {% if founder and founder.job_title %}
+                            {{ founder.job_title }}, {{ site_setting.company_name|default:"NKNB Technology" }}
+                        {% else %}
+                            Founder and Chief Executive Officer, {{ site_setting.company_name|default:"NKNB Technology" }}
+                        {% endif %}
+                    </h3>
+
+                    <p>
+                        {% if founder and founder.short_description %}
+                            {{ founder.short_description }}
+                        {% else %}
+                            Add founder short description from the admin panel.
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        {% if founder and founder.vision %}
+                            {{ founder.vision }}
+                        {% else %}
+                            Add founder vision from the admin panel.
+                        {% endif %}
+                    </p>
+
+                    <div class="founder-highlights">
+
+                        <div>
+                            <strong>Focus</strong>
+                            <span>
+                                {% if founder and founder.focus %}
+                                    {{ founder.focus }}
+                                {% else %}
+                                    Software, websites and business systems
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div>
+                            <strong>Vision</strong>
+                            <span>
+                                {% if founder and founder.vision %}
+                                    {{ founder.vision }}
+                                {% else %}
+                                    Practical technology for business growth
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div>
+                            <strong>Market</strong>
+                            <span>
+                                {% if founder and founder.market %}
+                                    {{ founder.market }}
+                                {% else %}
+                                    Nepal, UK and international clients
+                                {% endif %}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Founder Message -->
+        <section class="mission-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Founder Message</span>
+
+                    <h2>Technology Should Solve Real Business Problems</h2>
+
+                    <p>
+                        {% if founder and founder.vision %}
+                            {{ founder.vision }}
+                        {% else %}
+                            {{ site_setting.company_name|default:"NKNB Technology" }} is built around the idea
+                            that software should be practical, clear and useful for daily business operations.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="mission-grid">
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                        <h3>Practical Systems</h3>
+                        <p>
+                            The goal is to create systems that businesses can actually use every day,
+                            not only attractive interfaces without operational value.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <h3>Business Growth</h3>
+                        <p>
+                            {{ site_setting.company_name|default:"NKNB Technology" }} focuses on tools that help
+                            clients track sales, stock, reports, suppliers and business performance.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <h3>Reliable Delivery</h3>
+                        <p>
+                            Every solution should be clean, secure, responsive and prepared for future improvements
+                            as the business grows.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="final-cta-section">
+            <div class="container final-cta">
+
+                <div>
+                    <span class="eyebrow cta-eyebrow">
+                        Work With {{ site_setting.company_name|default:"NKNB Technology" }}
+                    </span>
+
+                    <h2>Want to Discuss a Software or Website Project?</h2>
+
+                    <p>
+                        Send your requirements and we will review how
+                        {{ site_setting.company_name|default:"NKNB Technology" }}
+                        can support your business with a practical digital solution.
+                    </p>
+                </div>
+
+                <div class="final-cta-actions">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                        Request Demo
+                    </a>
+
+                    <a href="{% url 'about' %}" class="btn btn-light">
+                        About Company
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a
+                    href="{% url 'home' %}"
+                    class="brand logo-only-brand"
+                    aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+                >
+                    {% if site_setting and site_setting.logo %}
+                        <img
+                            src="{{ site_setting.logo.url }}"
+                            alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                            class="brand-uploaded-logo"
+                        >
+                    {% else %}
+                        <div class="brand-mark">N</div>
+                    {% endif %}
+                </a>
+
+                <p>
+                    {{ site_setting.tagline|default:"Smart software solutions to simplify operations, boost efficiency and support business growth." }}
+                </p>
+
+                <div class="social-links">
+                    {% if site_setting and site_setting.facebook_url %}
+                        <a href="{{ site_setting.facebook_url }}" aria-label="Facebook" target="_blank">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.linkedin_url %}
+                        <a href="{{ site_setting.linkedin_url }}" aria-label="LinkedIn" target="_blank">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.instagram_url %}
+                        <a href="{{ site_setting.instagram_url }}" aria-label="Instagram" target="_blank">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'founder' %}">Founder & CEO</a>
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div>
+                <h3>Products</h3>
+
+                {% for product in footer_products %}
+                    <a href="{% url 'products' %}">{{ product.title }}</a>
+                {% empty %}
+                    <a href="{% url 'products' %}">Byapar Sathi</a>
+                    <a href="{% url 'products' %}">POS System</a>
+                    <a href="{% url 'products' %}">Inventory Management</a>
+                    <a href="{% url 'products' %}">Reports & Analytics</a>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    {{ site_setting.email|default:"info@nknbtechnology.com" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    {{ site_setting.phone|default:"+44 7349649735" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    {{ site_setting.location|default:"Kathmandu, Nepal / UK" }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 {{ site_setting.company_name|default:"NKNB Technology" }}. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

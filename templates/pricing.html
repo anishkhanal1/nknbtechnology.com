@@ -1,0 +1,584 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Pricing | {{ site_setting.company_name|default:"NKNB Technology" }} | Software & Website Plans
+    </title>
+
+    <meta
+        name="description"
+        content="View {{ site_setting.company_name|default:'NKNB Technology' }} pricing plans for software development, website development and business management solutions."
+    >
+    <meta name="author" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b4fd8">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Pricing | {{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta property="og:description" content="Simple monthly pricing plans for business software, websites and digital solutions.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:site_name" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Logo Only Fix -->
+    <style>
+        .site-header .logo-only-brand,
+        .site-footer .logo-only-brand {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 180px !important;
+            height: 78px !important;
+            max-width: 180px !important;
+            overflow: hidden !important;
+        }
+
+        .brand-uploaded-logo {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            display: block !important;
+            border-radius: 0 !important;
+            transform: scale(1.25) !important;
+            transform-origin: center !important;
+        }
+
+        .logo-only-brand .brand-text,
+        .site-header .brand-text,
+        .site-footer .brand-text {
+            display: none !important;
+        }
+
+        .site-header .brand img,
+        .site-footer .brand img {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+        }
+
+        @media (max-width: 760px) {
+            .site-header .logo-only-brand,
+            .site-footer .logo-only-brand {
+                width: 135px !important;
+                height: 62px !important;
+            }
+
+            .brand-uploaded-logo,
+            .site-header .brand img,
+            .site-footer .brand img {
+                width: 165px !important;
+                height: 70px !important;
+                transform: scale(1.15) !important;
+            }
+        }
+    </style>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Favicon -->
+    {% if site_setting and site_setting.favicon %}
+        <link rel="icon" href="{{ site_setting.favicon.url }}" type="image/png">
+    {% else %}
+        <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    {% endif %}
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="container header-wrapper">
+
+            <a
+                href="{% url 'home' %}"
+                class="brand logo-only-brand"
+                aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+            >
+                {% if site_setting and site_setting.logo %}
+                    <img
+                        src="{{ site_setting.logo.url }}"
+                        alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                        class="brand-uploaded-logo"
+                    >
+                {% else %}
+                    <div class="brand-mark">N</div>
+                {% endif %}
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'about' %}" class="nav-link">About</a>
+                <a href="{% url 'founder' %}" class="nav-link">Founder</a>
+                <a href="{% url 'products' %}" class="nav-link">Products</a>
+                <a href="{% url 'services' %}" class="nav-link">Services</a>
+                <a href="{% url 'pricing' %}" class="nav-link active">Pricing</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary header-btn">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                Request Demo
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="mainNav"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container page-hero-content">
+                <span class="eyebrow">Pricing Plans</span>
+
+                <h1>
+                    Simple Plans for Business Software and Digital Solutions
+                </h1>
+
+                <p>
+                    Choose a plan based on your business size, number of users,
+                    product volume and required features. Custom pricing is available
+                    for larger or specialised projects.
+                </p>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Business Software Plans</span>
+                    <h2>Monthly Business Software Pricing</h2>
+                    <p>
+                        These plans are suitable for small shops, growing retailers,
+                        wholesalers and businesses that need better stock and sales control.
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+
+                    {% for plan in pricing_plans %}
+                        <article class="pricing-card {% if plan.is_featured %}featured{% endif %}">
+                            {% if plan.is_featured %}
+                                <div class="popular-badge">Most Popular</div>
+                            {% endif %}
+
+                            <h3>{{ plan.name }}</h3>
+                            <p>{{ plan.description }}</p>
+
+                            <div class="price">
+                                {{ plan.price }}
+                                <span>{{ plan.billing_period }}</span>
+                            </div>
+
+                            <ul>
+                                {% for feature in plan.features.splitlines %}
+                                    <li>{{ feature }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            <a
+                                href="{% url 'contact' %}"
+                                class="btn {% if plan.is_featured %}btn-primary{% else %}btn-outline{% endif %} full"
+                            >
+                                Get Started
+                            </a>
+                        </article>
+                    {% empty %}
+
+                        <article class="pricing-card">
+                            <h3>Basic</h3>
+                            <p>For small businesses getting started</p>
+
+                            <div class="price">
+                                Rs. 1,499 <span>/month</span>
+                            </div>
+
+                            <ul>
+                                <li>Up to 500 products</li>
+                                <li>1 user account</li>
+                                <li>Inventory management</li>
+                                <li>Basic sales reports</li>
+                                <li>Email support</li>
+                            </ul>
+
+                            <a href="{% url 'contact' %}" class="btn btn-outline full">
+                                Get Started
+                            </a>
+                        </article>
+
+                        <article class="pricing-card featured">
+                            <div class="popular-badge">Most Popular</div>
+
+                            <h3>Professional</h3>
+                            <p>For growing businesses</p>
+
+                            <div class="price">
+                                Rs. 2,999 <span>/month</span>
+                            </div>
+
+                            <ul>
+                                <li>Up to 3,000 products</li>
+                                <li>5 user accounts</li>
+                                <li>Barcode support</li>
+                                <li>Supplier tracking</li>
+                                <li>Advanced reports</li>
+                                <li>Priority support</li>
+                            </ul>
+
+                            <a href="{% url 'contact' %}" class="btn btn-primary full">
+                                Get Started
+                            </a>
+                        </article>
+
+                        <article class="pricing-card">
+                            <h3>Enterprise</h3>
+                            <p>For larger businesses</p>
+
+                            <div class="price">
+                                Rs. 5,999 <span>/month</span>
+                            </div>
+
+                            <ul>
+                                <li>Unlimited products</li>
+                                <li>Unlimited users</li>
+                                <li>Custom reports</li>
+                                <li>Multiple branches</li>
+                                <li>Dedicated support</li>
+                                <li>Custom feature planning</li>
+                            </ul>
+
+                            <a href="{% url 'contact' %}" class="btn btn-outline full">
+                                Contact Us
+                            </a>
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Website Pricing -->
+        <section class="services-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Website Pricing</span>
+                    <h2>Professional Website Development Plans</h2>
+                    <p>
+                        Website pricing depends on page count, design complexity,
+                        content, forms and future maintenance requirements.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <i class="fa-solid fa-window-maximize" aria-hidden="true"></i>
+                        <h3>Starter Website</h3>
+                        <p>
+                            A simple business website with home, about, services and contact pages.
+                            Suitable for small companies and new brands.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <i class="fa-solid fa-building" aria-hidden="true"></i>
+                        <h3>Company Website</h3>
+                        <p>
+                            A professional multi-page website with SEO structure, service pages,
+                            contact form and stronger brand presentation.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                        <h3>Custom Web System</h3>
+                        <p>
+                            A website or web application with dashboard, login, database,
+                            forms, admin features and custom workflows.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                        <h3>Maintenance</h3>
+                        <p>
+                            Ongoing updates, bug fixes, content changes, hosting preparation
+                            and performance improvements.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Pricing Notes -->
+        <section class="mission-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Custom Work</span>
+                    <h2>When Custom Pricing Is Needed</h2>
+                    <p>
+                        Some projects require a custom quote because the scope depends on
+                        business rules, users, integrations and technical complexity.
+                    </p>
+                </div>
+
+                <div class="mission-grid">
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+                        <h3>User Roles & Access</h3>
+                        <p>
+                            Projects with admin, staff, manager, branch and customer access
+                            may require custom planning.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-database" aria-hidden="true"></i>
+                        <h3>Database Complexity</h3>
+                        <p>
+                            Systems with products, suppliers, payments, purchases, sales,
+                            stock logs and reports need careful database design.
+                        </p>
+                    </article>
+
+                    <article class="mission-card">
+                        <i class="fa-solid fa-plug" aria-hidden="true"></i>
+                        <h3>Integrations</h3>
+                        <p>
+                            Payment gateways, SMS, WhatsApp, email systems, barcode tools
+                            and third-party APIs may affect project cost.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container faq-grid">
+
+                <div class="faq-content">
+                    <span class="eyebrow">Pricing Questions</span>
+                    <h2>Common Questions About Cost</h2>
+                    <p>
+                        These answers explain how pricing works before starting a software
+                        or website project with {{ site_setting.company_name|default:"NKNB Technology" }}.
+                    </p>
+                </div>
+
+                <div class="faq-list">
+
+                    <details>
+                        <summary>Can I start with the Basic plan and upgrade later?</summary>
+                        <p>
+                            Yes. A business can start with a smaller plan and move to a higher
+                            plan when product count, user count or reporting needs increase.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Is website development included in software pricing?</summary>
+                        <p>
+                            No. Software pricing and website development pricing are separate
+                            unless agreed as a custom package.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Do you provide custom software pricing?</summary>
+                        <p>
+                            Yes. Custom software pricing depends on features, user roles,
+                            database structure, design, reports and deployment needs.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Can you provide a one-time payment option?</summary>
+                        <p>
+                            Yes. A one-time development cost can be discussed for custom systems,
+                            depending on scope and maintenance requirements.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Is support included?</summary>
+                        <p>
+                            Basic support is included in standard plans. Advanced support,
+                            urgent fixes and custom improvements may require a separate support plan.
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="final-cta-section">
+            <div class="container final-cta">
+
+                <div>
+                    <span class="eyebrow cta-eyebrow">Discuss Pricing</span>
+
+                    <h2>Need the Right Plan for Your Business?</h2>
+
+                    <p>
+                        Send your requirements and we will suggest the most suitable plan
+                        or prepare a custom quote based on your project.
+                    </p>
+                </div>
+
+                <div class="final-cta-actions">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                        Request Quote
+                    </a>
+
+                    <a href="{% url 'products' %}" class="btn btn-light">
+                        View Products
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a
+                    href="{% url 'home' %}"
+                    class="brand logo-only-brand"
+                    aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+                >
+                    {% if site_setting and site_setting.logo %}
+                        <img
+                            src="{{ site_setting.logo.url }}"
+                            alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                            class="brand-uploaded-logo"
+                        >
+                    {% else %}
+                        <div class="brand-mark">N</div>
+                    {% endif %}
+                </a>
+
+                <p>
+                    {{ site_setting.tagline|default:"Smart software solutions to simplify operations, boost efficiency and support business growth." }}
+                </p>
+
+                <div class="social-links">
+                    {% if site_setting and site_setting.facebook_url %}
+                        <a href="{{ site_setting.facebook_url }}" aria-label="Facebook" target="_blank">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.linkedin_url %}
+                        <a href="{{ site_setting.linkedin_url }}" aria-label="LinkedIn" target="_blank">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.instagram_url %}
+                        <a href="{{ site_setting.instagram_url }}" aria-label="Instagram" target="_blank">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'founder' %}">Founder & CEO</a>
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div>
+                <h3>Products</h3>
+
+                {% for product in footer_products %}
+                    <a href="{% url 'products' %}">{{ product.title }}</a>
+                {% empty %}
+                    <a href="{% url 'products' %}">Byapar Sathi</a>
+                    <a href="{% url 'products' %}">POS System</a>
+                    <a href="{% url 'products' %}">Inventory Management</a>
+                    <a href="{% url 'products' %}">Reports & Analytics</a>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    {{ site_setting.email|default:"info@nknbtechnology.com" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    {{ site_setting.phone|default:"+44 7349649735" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    {{ site_setting.location|default:"Kathmandu, Nepal / UK" }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 {{ site_setting.company_name|default:"NKNB Technology" }}. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

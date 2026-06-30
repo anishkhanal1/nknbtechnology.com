@@ -1,0 +1,592 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Products | {{ site_setting.company_name|default:"NKNB Technology" }}
+    </title>
+
+    <meta
+        name="description"
+        content="Explore {{ site_setting.company_name|default:'NKNB Technology' }} products including business management software for inventory, sales, suppliers, reports and forecasting."
+    >
+    <meta name="author" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b4fd8">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Products | {{ site_setting.company_name|default:'NKNB Technology' }}">
+    <meta property="og:description" content="Explore business management software solutions from {{ site_setting.company_name|default:'NKNB Technology' }}.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:site_name" content="{{ site_setting.company_name|default:'NKNB Technology' }}">
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Logo Only Fix -->
+    <style>
+        .site-header .logo-only-brand,
+        .site-footer .logo-only-brand {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 180px !important;
+            height: 78px !important;
+            max-width: 180px !important;
+            overflow: hidden !important;
+        }
+
+        .brand-uploaded-logo {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            display: block !important;
+            border-radius: 0 !important;
+            transform: scale(1.25) !important;
+            transform-origin: center !important;
+        }
+
+        .logo-only-brand .brand-text,
+        .site-header .brand-text,
+        .site-footer .brand-text {
+            display: none !important;
+        }
+
+        .site-header .brand img,
+        .site-footer .brand img {
+            width: 210px !important;
+            height: 90px !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+        }
+
+        @media (max-width: 760px) {
+            .site-header .logo-only-brand,
+            .site-footer .logo-only-brand {
+                width: 135px !important;
+                height: 62px !important;
+            }
+
+            .brand-uploaded-logo,
+            .site-header .brand img,
+            .site-footer .brand img {
+                width: 165px !important;
+                height: 70px !important;
+                transform: scale(1.15) !important;
+            }
+        }
+    </style>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Favicon -->
+    {% if site_setting and site_setting.favicon %}
+        <link rel="icon" href="{{ site_setting.favicon.url }}" type="image/png">
+    {% else %}
+        <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    {% endif %}
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Byapar Sathi",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Business management software for inventory, sales, suppliers, reports and forecasting.",
+        "creator": {
+            "@type": "Organization",
+            "name": "{{ site_setting.company_name|default:'NKNB Technology' }}"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="container header-wrapper">
+
+            <a
+                href="{% url 'home' %}"
+                class="brand logo-only-brand"
+                aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+            >
+                {% if site_setting and site_setting.logo %}
+                    <img
+                        src="{{ site_setting.logo.url }}"
+                        alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                        class="brand-uploaded-logo"
+                    >
+                {% else %}
+                    <div class="brand-mark">N</div>
+                {% endif %}
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'about' %}" class="nav-link">About</a>
+                <a href="{% url 'founder' %}" class="nav-link">Founder</a>
+                <a href="{% url 'products' %}" class="nav-link active">Products</a>
+                <a href="{% url 'services' %}" class="nav-link">Services</a>
+                <a href="{% url 'pricing' %}" class="nav-link">Pricing</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary header-btn">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                Request Demo
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="mainNav"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container page-hero-content">
+                <span class="eyebrow">Our Products</span>
+
+                <h1>
+                    Business Software Built for Daily Operations
+                </h1>
+
+                <p>
+                    {{ site_setting.company_name|default:"NKNB Technology" }} develops practical business systems
+                    that help companies manage inventory, sales, suppliers, reports and operational decisions
+                    from one clear platform.
+                </p>
+            </div>
+        </section>
+
+        <!-- Featured Product -->
+        <section class="product-section">
+            <div class="container product-grid">
+
+                <div class="product-content">
+                    <span class="eyebrow">Featured Product</span>
+
+                    {% if products %}
+                        {% with featured_product=products.0 %}
+                            <h2>{{ featured_product.title }}</h2>
+
+                            {% if featured_product.subtitle %}
+                                <p>
+                                    <strong>{{ featured_product.subtitle }}</strong>
+                                </p>
+                            {% endif %}
+
+                            <p>
+                                {{ featured_product.description }}
+                            </p>
+                        {% endwith %}
+                    {% else %}
+                        <h2>Byapar Sathi</h2>
+
+                        <p>
+                            Byapar Sathi is an all-in-one business management software designed
+                            for retailers, wholesalers and distributors who need better control
+                            over inventory, sales, suppliers, reports and forecasting.
+                        </p>
+                    {% endif %}
+
+                    <div class="feature-grid">
+                        <div>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            Inventory Management
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            Barcode System
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            Low Stock Alerts
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            Supplier Tracking
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            Sales & Profit Reports
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            Demand Forecasting
+                        </div>
+                    </div>
+
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        Request Product Demo
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="laptop-preview" aria-hidden="true">
+                    <div class="laptop-screen">
+                        <div class="mini-dashboard">
+                            <div class="mini-top">
+                                <strong>Byapar Sathi</strong>
+                                <span>Business Dashboard</span>
+                            </div>
+
+                            <div class="mini-cards">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+
+                            <div class="mini-chart"></div>
+
+                            <div class="mini-table">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="laptop-base"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Products Managed From Admin -->
+        <section class="services-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Byapar Sathi Modules</span>
+                    <h2>Powerful Modules for Business Management</h2>
+
+                    <p>
+                        Byapar Sathi includes essential tools to manage stock, sales, suppliers and business reports from one platform..
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    {% for product in products %}
+                        <article class="service-card">
+                            {% if product.icon_class %}
+                                <i class="{{ product.icon_class }}" aria-hidden="true"></i>
+                            {% else %}
+                                <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                            {% endif %}
+
+                            <h3>{{ product.title }}</h3>
+
+                            {% if product.subtitle %}
+                                <p>
+                                    <strong>{{ product.subtitle }}</strong>
+                                </p>
+                            {% endif %}
+
+                            <p>
+                                {{ product.description }}
+                            </p>
+                        </article>
+                    {% empty %}
+                        <article class="service-card">
+                            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                            <h3>Inventory Module</h3>
+                            <p>
+                                Manage products, stock quantity, minimum stock levels, product categories,
+                                barcode records and inventory value.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+                            <h3>Sales Module</h3>
+                            <p>
+                                Track sales, orders, invoices, payment records and daily business transactions.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <i class="fa-solid fa-truck-field" aria-hidden="true"></i>
+                            <h3>Supplier Module</h3>
+                            <p>
+                                Manage supplier details, product purchases, payment records and supplier history.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                            <h3>Reports Module</h3>
+                            <p>
+                                View sales reports, profit summaries, stock reports and business performance insights.
+                            </p>
+                        </article>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Products -->
+        <section class="industries-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Product Roadmap</span>
+                    <h2>Future Software Solutions</h2>
+
+                    <p>
+                        {{ site_setting.company_name|default:"NKNB Technology" }} is planning a wider product portfolio
+                        for business operations, workforce management and reporting.
+                    </p>
+                </div>
+
+                <div class="industries-grid">
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-store" aria-hidden="true"></i>
+                        <h3>Retail Management System</h3>
+                        <p>
+                            A complete solution for shops, supermarkets and small businesses that need
+                            stock, sales and reporting tools.
+                        </p>
+                    </article>
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                        <h3>Staff Rota System</h3>
+                        <p>
+                            A system for managing staff availability, shifts, rota updates and urgent
+                            replacement requests.
+                        </p>
+                    </article>
+
+                    <article class="industry-card">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <h3>Forecasting Dashboard</h3>
+                        <p>
+                            A dashboard for demand forecasting, stock planning and business decision support.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="process-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Implementation</span>
+                    <h2>How Product Setup Works</h2>
+
+                    <p>
+                        We follow a clear setup process before delivering a business software system.
+                    </p>
+                </div>
+
+                <div class="process-grid">
+
+                    <article class="process-card">
+                        <span>01</span>
+                        <h3>Requirement Review</h3>
+                        <p>
+                            We discuss your products, users, reporting needs and current business workflow.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>02</span>
+                        <h3>System Configuration</h3>
+                        <p>
+                            We prepare product categories, user roles, dashboard pages and database structure.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>03</span>
+                        <h3>Testing</h3>
+                        <p>
+                            We test stock updates, reports, form validation, user access and important workflows.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>04</span>
+                        <h3>Training & Launch</h3>
+                        <p>
+                            We help users understand the system before final launch and future maintenance.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="final-cta-section">
+            <div class="container final-cta">
+
+                <div>
+                    <span class="eyebrow cta-eyebrow">Product Demo</span>
+
+                    <h2>Want to See How Our Software Works?</h2>
+
+                    <p>
+                        Request a demo and we will explain how the software can fit your business operations.
+                    </p>
+                </div>
+
+                <div class="final-cta-actions">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">
+                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                        Request Demo
+                    </a>
+
+                    <a href="{% url 'pricing' %}" class="btn btn-light">
+                        View Pricing
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a
+                    href="{% url 'home' %}"
+                    class="brand logo-only-brand"
+                    aria-label="{{ site_setting.company_name|default:'NKNB Technology' }} Home"
+                >
+                    {% if site_setting and site_setting.logo %}
+                        <img
+                            src="{{ site_setting.logo.url }}"
+                            alt="{{ site_setting.company_name|default:'NKNB Technology' }}"
+                            class="brand-uploaded-logo"
+                        >
+                    {% else %}
+                        <div class="brand-mark">N</div>
+                    {% endif %}
+                </a>
+
+                <p>
+                    {{ site_setting.tagline|default:"Smart software solutions to simplify operations, boost efficiency and support business growth." }}
+                </p>
+
+                <div class="social-links">
+                    {% if site_setting and site_setting.facebook_url %}
+                        <a href="{{ site_setting.facebook_url }}" aria-label="Facebook" target="_blank">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.linkedin_url %}
+                        <a href="{{ site_setting.linkedin_url }}" aria-label="LinkedIn" target="_blank">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if site_setting and site_setting.instagram_url %}
+                        <a href="{{ site_setting.instagram_url }}" aria-label="Instagram" target="_blank">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'founder' %}">Founder & CEO</a>
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div>
+                <h3>Products</h3>
+
+                {% for product in footer_products %}
+                    <a href="{% url 'products' %}">{{ product.title }}</a>
+                {% empty %}
+                    <a href="{% url 'products' %}">Byapar Sathi</a>
+                    <a href="{% url 'products' %}">POS System</a>
+                    <a href="{% url 'products' %}">Inventory Management</a>
+                    <a href="{% url 'products' %}">Reports & Analytics</a>
+                {% endfor %}
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    {{ site_setting.email|default:"info@nknbtechnology.com" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    {{ site_setting.phone|default:"+44 7349649735" }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    {{ site_setting.location|default:"Kathmandu, Nepal / UK" }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 {{ site_setting.company_name|default:"NKNB Technology" }}. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
